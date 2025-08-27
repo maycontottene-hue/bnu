@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerador de Link Safra</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    input { margin: 5px 0; padding: 8px; width: 90%; max-width: 400px; }
+    button { margin-top: 10px; padding: 10px 15px; cursor: pointer; }
+    #resultado { margin-top: 20px; font-weight: bold; color: #006400; }
+    a { word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h2>Gerador de Link Safra</h2>
+
+  <label>ID Cliente:</label><br>
+  <input type="text" id="id_cliente" placeholder="Digite o ID Cliente"><br>
+
+  <label>ID Proposta:</label><br>
+  <input type="text" id="id_proposta" placeholder="Digite o ID Proposta"><br>
+
+  <button onclick="gerarLink()">Gerar Link</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function gerarLink() {
+      const cliente = document.getElementById("id_cliente").value.trim();
+      const proposta = document.getElementById("id_proposta").value.trim();
+
+      if (!cliente || !proposta) {
+        alert("Preencha os dois campos antes de gerar o link!");
+        return;
+      }
+
+      const link = `https://wwws.jsafra.com.br/captura/mesa/pf/mesa_pf.asp?id_cliente=${cliente}&id_proposta=${proposta}&id_pessoa=F&id_servico=5`;
+
+      document.getElementById("resultado").innerHTML = `
+        <p>✅ Link Gerado:</p>
+        <a href="${link}" target="_blank">${link}</a><br><br>
+        <button onclick="copiar('${link}')">Copiar Link</button>
+      `;
+    }
+
+    function copiar(texto) {
+      navigator.clipboard.writeText(texto).then(() => {
+        alert("Link copiado com sucesso!");
+      });
+    }
+  </script>
+</body>
+</html>
